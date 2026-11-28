@@ -10,6 +10,7 @@ The repository automatically documents its contents. Current interactive noteboo
 
 *   **Pos_&_NER.ipynb**
 *   **notebooks/1_basic_langchain_with_openai.ipynb**
+*   **notebooks/2_prompt_chaining.ipynb**
 *   **Tokenization_using_NLTK.ipynb**
 *   **BOW(Bag_Of_Word).ipynb**
 *   **Text_Cleaning_Punctuation&White_Space.ipynb**
