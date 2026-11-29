@@ -1,6 +1,7 @@
 name: Dynamic Workspace Indexer
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -11,6 +12,8 @@ on:
 jobs:
   rebuild-markdown:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Fetch Codebase
         uses: actions/checkout@v4
@@ -20,11 +23,11 @@ jobs:
           # Extract everything before the repository structure section
           sed -n '1,/## 📂 Repository Structure/p' README.md > new_readme.md
           echo "" >> new_readme.md
-          echo "The repository automatically documents its contents. Current interactive notebooks:" >> new_readme.md
+          echo "The repository automatically documents its contents. Current interactive notebooks & apps:" >> new_readme.md
           echo "" >> new_readme.md
           
-          # Find all notebook files and format them as bullet points
-          find . -name "*.ipynb" -not -path "*/.*" | sed 's|^\./|*   **|' | sed 's/\.ipynb$/\.ipynb**/g' >> new_readme.md
+          # Find all .ipynb and .py files, sort them, and format as bullet points
+          find . \( -name "*.ipynb" -o -name "*.py" \) -not -path "*/.*" | sort | sed 's|^\./|*   **|' | sed 's|$|**|' >> new_readme.md
           echo "" >> new_readme.md
           
           # Append everything after the next section marker back into the file
