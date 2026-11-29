@@ -6,15 +6,17 @@ This repository covers essential text-cleaning methodologies and tokenization pr
 
 ## 📂 Repository Structure
 
-The repository automatically documents its contents. Current interactive notebooks:
+The repository automatically documents its contents. Current interactive notebooks & apps:
 
+*   **BOW(Bag_Of_Word).ipynb**
 *   **Pos_&_NER.ipynb**
+*   **Text_Cleaning_Punctuation&White_Space.ipynb**
+*   **Tokenization_using_NLTK.ipynb**
+*   **Word2Vector.ipynb**
+*   **apps/1.QnA_ChatBot.py**
+*   **apps/2.I_am_Groot_Chatbot.py**
 *   **notebooks/1_basic_langchain_with_openai.ipynb**
 *   **notebooks/2_prompt_chaining.ipynb**
-*   **Tokenization_using_NLTK.ipynb**
-*   **BOW(Bag_Of_Word).ipynb**
-*   **Text_Cleaning_Punctuation&White_Space.ipynb**
-*   **Word2Vector.ipynb**
 *   **preprocessing.ipynb**
 
 ## 🚀 Getting Started
