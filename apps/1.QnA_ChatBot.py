@@ -10,7 +10,7 @@ llm = ChatGoogleGenerativeAI(
 )
 
 while True:
-    query = input("User: ")
+    query = input("User: ") 
 
     if query.lower() in ["quit","exit","leave","end"]:
         print("Bye...👋 Thanks For using me 🤗 I hope your are satisfied.")
