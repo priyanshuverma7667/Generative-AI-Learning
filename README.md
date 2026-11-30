@@ -15,6 +15,7 @@ The repository automatically documents its contents. Current interactive noteboo
 *   **Word2Vector.ipynb**
 *   **apps/1.QnA_ChatBot.py**
 *   **apps/2.I_am_Groot_Chatbot.py**
+*   **apps/3.Basic_memory_with_Langchain.py**
 *   **notebooks/1_basic_langchain_with_openai.ipynb**
 *   **notebooks/2_prompt_chaining.ipynb**
 *   **preprocessing.ipynb**
