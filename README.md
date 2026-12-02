@@ -18,6 +18,7 @@ The repository automatically documents its contents. Current interactive noteboo
 *   **apps/3.Basic_memory_with_Langchain.py**
 *   **notebooks/1_basic_langchain_with_openai.ipynb**
 *   **notebooks/2_prompt_chaining.ipynb**
+*   **notebooks/4_structured_output.ipynb**
 *   **preprocessing.ipynb**
 
 ## 🚀 Getting Started
