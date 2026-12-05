@@ -1,4 +1,4 @@
-name: Dynamic Workspace Indexer
+name: AI Study Notes & Indexer
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  rebuild-markdown:
+  generate-ai-notes:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -15,10 +15,24 @@ jobs:
       - name: Fetch Codebase
         uses: actions/checkout@v4
 
-      - name: Generate Dynamic File Tree
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google GenAI SDK
+        run: pip install google-genai
+
+      - name: Generate AI Study Notes from Notebooks & Apps
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - << 'EOF'
-          import os
+          import os, json, time
+          from urllib.parse import quote
+          from google import genai
+
+          client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
           with open("README.md", "r", encoding="utf-8") as f:
               text = f.read()
@@ -32,20 +46,63 @@ jobs:
           before = text.split(start_marker, 1)[0]
           after = end_marker + text.split(end_marker, 1)[1]
 
-          files = []
+          def extract_code(filepath):
+              if filepath.endswith(".py"):
+                  with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                      return f.read()[:6000]
+              elif filepath.endswith(".ipynb"):
+                  with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                      nb = json.load(f)
+                  chunks = []
+                  for cell in nb.get("cells", []):
+                      src = "".join(cell.get("source", []))
+                      if cell.get("cell_type") == "code" and src.strip():
+                          chunks.append(f"# CODE:\n{src}")
+                      elif cell.get("cell_type") == "markdown" and src.strip():
+                          chunks.append(f"# NOTE:\n{src}")
+                  return "\n\n".join(chunks)[:6000]
+              return ""
+
+          target_files = []
           for root, dirs, filenames in os.walk("."):
-              dirs[:] = [d for d in dirs if not d.startswith(".")]
+              dirs[:] = [d for d in dirs if not d.startswith(".") and d != "venv"]
               for name in filenames:
                   if name.endswith((".ipynb", ".py")):
                       rel = os.path.relpath(os.path.join(root, name), ".").replace("\\", "/")
-                      files.append(f"*   **{rel}**")
+                      target_files.append(rel)
 
-          files.sort()
-          body = "\n".join(files)
+          target_files.sort()
+          sections = []
+
+          for rel in target_files:
+              code_text = extract_code(rel)
+              encoded_url = quote(rel)
+              prompt = (
+                  f"You are writing concise developer study notes for a GitHub README.\n"
+                  f"Analyze this file `{rel}` and produce 3 short bullet points in Markdown:\n"
+                  f"- **Key Imports & Tools:** (list libraries/APIs imported)\n"
+                  f"- **Concept & Goal:** (1-sentence explanation of what it teaches/does)\n"
+                  f"- **Implementation Steps:** (brief step-by-step summary of the logic)\n"
+                  f"Keep it crisp, clear, and under 80 words total. No intro or outro text.\n\n"
+                  f"Code:\n{code_text}"
+              )
+              try:
+                  response = client.models.generate_content(
+                      model="gemini-2.5-flash",
+                      contents=prompt,
+                  )
+                  notes = response.text.strip()
+              except Exception as e:
+                  notes = f"- *Summary unavailable ({e})*"
+
+              sections.append(f"### 📄 [{rel}]({encoded_url})\n{notes}")
+              time.sleep(2)  # Stay safely within free tier rate limits
+
+          body = "\n\n".join(sections)
 
           new_readme = (
               f"{before}{start_marker}\n\n"
-              "The repository automatically documents its contents. Current interactive notebooks & apps:\n\n"
+              "Auto-generated AI study notes covering imports, concepts, and implementation across all notebooks and apps:\n\n"
               f"{body}\n\n"
               f"{after}"
           )
@@ -54,9 +111,9 @@ jobs:
               f.write(new_readme)
           EOF
 
-      - name: Commit Updated Index
+      - name: Commit Updated Notes
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add README.md
-          git diff --staged --quiet || (git commit -m "chore: automated workspace mapping [skip ci]" && git push)
+          git diff --staged --quiet || (git commit -m "docs: auto-generate AI study notes [skip ci]" && git push)
