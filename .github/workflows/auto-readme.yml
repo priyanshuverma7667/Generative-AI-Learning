@@ -96,7 +96,7 @@ jobs:
                   notes = f"- *Summary unavailable ({e})*"
 
               sections.append(f"### 📄 [{rel}]({encoded_url})\n{notes}")
-              time.sleep(2)  # Stay safely within free tier rate limits
+              time.sleep(13)  # Stay safely within free tier rate limits
 
           body = "\n\n".join(sections)
 
