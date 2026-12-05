@@ -9,89 +9,99 @@ This repository covers essential text-cleaning methodologies and tokenization pr
 Auto-generated AI study notes covering imports, concepts, and implementation across all notebooks and apps:
 
 ### 📄 [BOW(Bag_Of_Word).ipynb](BOW%28Bag_Of_Word%29.ipynb)
-- **Key Imports & Tools:** `scikit-learn` (`CountVectorizer`), `pandas`.
-- **Concept & Goal:** Demonstrates the Bag-of-Words (BoW) NLP technique by converting raw text documents into a numerical word-count matrix.
-- **Implementation Steps:**
+- **Key Imports & Tools:** `CountVectorizer` (`sklearn`), `pandas`.
+- **Concept & Goal:** Teaches the Bag of Words (BoW) NLP technique by converting a raw text corpus into a numerical term-frequency matrix.
+- **Implementation Steps:** 
   1. Define a sample text corpus.
-  2. Fit `CountVectorizer` to extract vocabulary and count token frequencies.
-  3. Convert the resulting sparse matrix into a structured Pandas DataFrame.
+  2. Fit and transform the text using `CountVectorizer` to generate word counts.
+  3. Convert the sparse matrix into a `pandas` DataFrame using extracted feature names.
 
 ### 📄 [Pos_&_NER.ipynb](Pos_%26_NER.ipynb)
 - **Key Imports & Tools:** `nltk` (`word_tokenize`, `pos_tag`, `ne_chunk`).
-- **Concept & Goal:** Demonstrates fundamental NLP processing by performing Part-of-Speech (POS) tagging and Named Entity Recognition (NER) on text using NLTK.
-- **Implementation Steps:** Download NLTK models -> Tokenize input sentences into words -> Assign POS tags to tokens -> Parse entities using `ne_chunk`.
+- **Concept & Goal:** Demonstrates fundamental NLP processing by performing Part-of-Speech (POS) tagging and Named Entity Recognition (NER) on raw text.
+- **Implementation Steps:** 
+  1. Download NLTK corpora/models and tokenize input sentences.
+  2. Generate grammatical POS tags for tokens using `pos_tag`.
+  3. Extract named entities from tagged tokens using `ne_chunk`.
 
 ### 📄 [Text_Cleaning_Punctuation&White_Space.ipynb](Text_Cleaning_Punctuation%26White_Space.ipynb)
-- **Key Imports & Tools:** `string`, `re` (Python standard libraries).
-- **Concept & Goal:** Demonstrates basic NLP text preprocessing to remove punctuation, numbers, special characters, and redundant whitespace.
-- **Implementation Steps:**
-  1. Filter out punctuation using `string.punctuation` comprehensions.
-  2. Strip non-alphabetic characters using regex (`re.sub`).
-  3. Collapse multiple whitespaces using `split()` and `" ".join()`.
+- **Key Imports & Tools:** Python `string`, `re` (Regex), standard string methods (`split`, `join`).
+- **Concept & Goal:** Teaches fundamental NLP text cleaning by stripping punctuation, special characters, numbers, and redundant whitespaces.
+- **Implementation Steps:** 
+  1. Remove punctuation using list comprehension filtered against `string.punctuation`.
+  2. Filter out non-alphabetical characters and digits using `re.sub(r'[^A-Za-z\s]', '', text)`.
+  3. Normalize extra whitespaces using `" ".join(text.split())`.
 
 ### 📄 [Tokenization_using_NLTK.ipynb](Tokenization_using_NLTK.ipynb)
 - **Key Imports & Tools:** `nltk` (`word_tokenize`, `sent_tokenize`, `WhitespaceTokenizer`, `SpaceTokenizer`, `stopwords`).
-- **Concept & Goal:** Demonstrates fundamental text tokenization strategies and stop-word removal using NLTK.
-- **Implementation Steps:** Download NLTK datasets (`punkt_tab`, `stopwords`), tokenize sample text across multiple granularities (word, sentence, whitespace, character), and filter out standard English stop words.
+- **Concept & Goal:** Demonstrates basic NLP text tokenization techniques and stop-word removal using the NLTK library.
+- **Implementation Steps:**
+  1. Download required NLTK datasets (`punkt_tab`, `stopwords`).
+  2. Tokenize text using word, sentence, whitespace, space, and character-level splitters.
+  3. Filter out common English stop words from tokenized text.
 
 ### 📄 [Word2Vector.ipynb](Word2Vector.ipynb)
-- **Key Imports & Tools:** Gensim (`Word2Vec`)
-- **Concept & Goal:** Demonstrates how to train basic Word2Vec models (CBOW and Skip-Gram) to convert tokenized words into dense vector embeddings.
+- **Key Imports & Tools:** `gensim` (`Word2Vec`).
+- **Concept & Goal:** Demonstrates how to train custom word embeddings using Continuous Bag of Words (CBOW) and Skip-Gram Word2Vec architectures.
 - **Implementation Steps:**
-  1. Define a sample corpus of tokenized sentences.
-  2. Train a Continuous Bag of Words (CBOW) model (`sg=0`).
-  3. Train a Skip-Gram model (`sg=1`).
-  4. Access and print the generated word vector for a specific token (e.g., `'sat'`).
+  1. Define tokenized sample sentences.
+  2. Train a CBOW model (`sg=0`) and extract a target word vector.
+  3. Train a Skip-Gram model (`sg=1`) and extract the corresponding word vector.
 
 ### 📄 [apps/1.QnA_ChatBot.py](apps/1.QnA_ChatBot.py)
-- **Key Imports & Tools:** `python-dotenv`, `langchain_google_genai` (`ChatGoogleGenerativeAI`, Gemini 3.5 Flash Lite).
-- **Concept & Goal:** Demonstrates building a continuous CLI Q&A chatbot using LangChain's Google Gemini integration.
-- **Implementation Steps:** Load API keys from environment variables, initialize the Gemini LLM with custom retries, and execute an interactive `while` loop to send user input via `llm.invoke()` until an exit keyword is entered.
+- **Key Imports & Tools:** `dotenv`, `langchain_google_genai` (`ChatGoogleGenerativeAI`), Google Gemini API.
+- **Concept & Goal:** Builds a basic interactive CLI Q&A chatbot using LangChain and Google's Gemini LLM.
+- **Implementation Steps:** 
+  1. Load environment variables for API keys.
+  2. Instantiate `ChatGoogleGenerativeAI` with model configurations.
+  3. Run a `while` loop to accept user prompts, handle exit keywords, invoke the model, and print responses.
 
 ### 📄 [apps/2.I_am_Groot_Chatbot.py](apps/2.I_am_Groot_Chatbot.py)
-- **Key Imports & Tools:** `dotenv`, `streamlit`, `langchain_google_genai` (`ChatGoogleGenerativeAI` / Google Gemini API).
-- **Concept & Goal:** Builds a stateful, interactive Q&A chatbot interface using Streamlit and Google Gemini via LangChain.
-- **Implementation Steps:** Load environment variables and initialize Gemini LLM; set up session state to maintain chat history; render existing messages; capture user input via chat box; send query to the model and display the response.
+- **Key Imports & Tools:** `dotenv`, `streamlit`, `langchain_google_genai` (`ChatGoogleGenerativeAI`).
+- **Concept & Goal:** Demonstrates building an interactive, stateful Q&A chatbot web application using Streamlit, LangChain, and Google Gemini.
+- **Implementation Steps:** 
+  1. Initialize Gemini LLM and set up Streamlit session state for chat history.
+  2. Render prior conversation messages in the UI.
+  3. Capture user input via `st.chat_input`, invoke the LLM, and append responses to session history.
 
 ### 📄 [apps/3.Basic_memory_with_Langchain.py](apps/3.Basic_memory_with_Langchain.py)
 - **Key Imports & Tools:** `streamlit`, `langchain_google_genai` (`ChatGoogleGenerativeAI`), `dotenv`.
-- **Concept & Goal:** Builds an interactive GUI chatbot powered by Gemini that maintains conversational context using Streamlit's session state.
+- **Concept & Goal:** Builds an interactive Streamlit chatbot powered by Google Gemini, maintaining simple conversational memory using Streamlit's session state.
 - **Implementation Steps:**
-  1. Initialize Gemini model (`gemini-3.5-flash-lite`) and setup UI layout.
-  2. Store and render existing chat history via `st.session_state.messages`.
-  3. Capture user prompt, invoke LLM with message history, and append/display the response.
+  1. Initialize Gemini LLM and Streamlit chat UI.
+  2. Load and render existing chat history from `st.session_state.messages`.
+  3. Capture new user input, append to history, invoke the LLM with full context, and render/store the response.
 
 ### 📄 [notebooks/1_basic_langchain_with_openai.ipynb](notebooks/1_basic_langchain_with_openai.ipynb)
-- **Key Imports & Tools:** `dotenv`, `os`, `langchain_google_genai` (`ChatGoogleGenerativeAI`), `langchain_groq` (`ChatGroq`).
-- **Concept & Goal:** Teaches how to connect to and query different LLM providers (Google Gemini, Groq) using LangChain with basic prompts.
-- **Implementation Steps:** 
-  1. Load API keys from environment variables using `dotenv`.
-  2. Instantiate `ChatGoogleGenerativeAI` and `ChatGroq` model instances.
-  3. Query models via `.invoke()` using simple strings and structured system/user prompt tuples.
+- *Summary unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 12h27m50.439006973s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '44870s'}]}})*
 
 ### 📄 [notebooks/2_prompt_chaining.ipynb](notebooks/2_prompt_chaining.ipynb)
-- **Key Imports & Tools:** `ChatGoogleGenerativeAI`, `ChatPromptTemplate`, `StrOutputParser`, `dotenv`.
-- **Concept & Goal:** Demonstrates dynamic prompt templating and constructing LCEL chains combining Gemini, output parsers, and custom functions.
-- **Implementation Steps:**
-  1. Initialize the Gemini LLM model.
-  2. Create parameterized templates using `ChatPromptTemplate`.
-  3. Pipe components into an LCEL chain (`prompts | llm | parser | custom_func`) to dynamically generate, parse, and format responses.
+- *Summary unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 12h27m37.345090587s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '44857s'}]}})*
 
 ### 📄 [notebooks/4_structured_output.ipynb](notebooks/4_structured_output.ipynb)
-- *Summary unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 2.999269797s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '2s'}]}})*
+- **Key Imports & Tools:** LangChain (`ChatGoogleGenerativeAI`), Pydantic (`BaseModel`, `Field`), `dotenv`, `typing.List`.
+- **Concept & Goal:** Demonstrates extracting validated, strongly-typed Python objects from unstructured text using Pydantic schemas in LangChain.
+- **Implementation Steps:**
+  1. Initialize Gemini model.
+  2. Define target data schemas using Pydantic's `BaseModel`.
+  3. Bind schemas to the LLM via `with_structured_output()`.
+  4. Invoke model and convert outputs to dictionaries using `model_dump()`.
 
 ### 📄 [notebooks/5_GroqAi.ipynb](notebooks/5_GroqAi.ipynb)
-- *Summary unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 946.37287ms.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '0s'}]}})*
+- *Summary unavailable (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 12h27m0.948044759s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '44820s'}]}})*
 
 ### 📄 [notebooks/6.streaming_response.ipynb](notebooks/6.streaming_response.ipynb)
 - **Key Imports & Tools:** `dotenv` (`load_dotenv`), `langchain_groq` (`ChatGroq`).
-- **Concept & Goal:** Learn how to stream LLM responses in real time chunk-by-chunk using LangChain and Groq.
-- **Implementation Steps:** Load environment variables -> Initialize `ChatGroq` with `streaming=True` -> Call `llm.stream()` -> Iterate over response chunks and print `chunks.content`.
+- **Concept & Goal:** Demonstrates real-time token streaming of LLM responses using LangChain and Groq.
+- **Implementation Steps:** Load environment variables, initialize `ChatGroq` with `streaming=True`, invoke `llm.stream()`, and loop through chunks to print text continuously.
 
 ### 📄 [preprocessing.ipynb](preprocessing.ipynb)
 - **Key Imports & Tools:** `nltk`, `nltk.stem.PorterStemmer`
-- **Concept & Goal:** Demonstrates basic text preprocessing by using NLTK's Porter Stemmer algorithm to reduce words to their base root forms.
-- **Implementation Steps:** Instantiate the `PorterStemmer`, define a sample word list, apply stemming using a list comprehension, and output the processed stems.
+- **Concept & Goal:** Demonstrates basic NLP text preprocessing by stemming words to reduce them to their root forms.
+- **Implementation Steps:** 
+  1. Instantiate NLTK's `PorterStemmer`.
+  2. Define a list of sample words.
+  3. Apply the stemmer across the word list via list comprehension and print the stems.
 
 ## 🚀 Getting Started
 
