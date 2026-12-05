@@ -20,6 +20,7 @@ The repository automatically documents its contents. Current interactive noteboo
 *   **notebooks/2_prompt_chaining.ipynb**
 *   **notebooks/4_structured_output.ipynb**
 *   **notebooks/5_GroqAi.ipynb**
+*   **notebooks/6.streaming_response.ipynb**
 *   **preprocessing.ipynb**
 
 ## 🚀 Getting Started
