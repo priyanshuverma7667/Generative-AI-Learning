@@ -19,6 +19,7 @@ The repository automatically documents its contents. Current interactive noteboo
 *   **notebooks/1_basic_langchain_with_openai.ipynb**
 *   **notebooks/2_prompt_chaining.ipynb**
 *   **notebooks/4_structured_output.ipynb**
+*   **notebooks/5_GroqAi.ipynb**
 *   **preprocessing.ipynb**
 
 ## 🚀 Getting Started
