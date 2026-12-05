@@ -5,9 +5,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - '**/*.ipynb'
-      - '**/*.py'
 
 jobs:
   rebuild-markdown:
@@ -20,24 +17,46 @@ jobs:
 
       - name: Generate Dynamic File Tree
         run: |
-          # Extract everything before the repository structure section
-          sed -n '1,/## 📂 Repository Structure/p' README.md > new_readme.md
-          echo "" >> new_readme.md
-          echo "The repository automatically documents its contents. Current interactive notebooks & apps:" >> new_readme.md
-          echo "" >> new_readme.md
-          
-          # Find all .ipynb and .py files, sort them, and format as bullet points
-          find . \( -name "*.ipynb" -o -name "*.py" \) -not -path "*/.*" | sort | sed 's|^\./|*   **|' | sed 's|$|**|' >> new_readme.md
-          echo "" >> new_readme.md
-          
-          # Append everything after the next section marker back into the file
-          sed -n '/## 🚀 Getting Started/,$p' README.md >> new_readme.md
-          mv new_readme.md README.md
+          python3 - << 'EOF'
+          import os
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              text = f.read()
+
+          start_marker = "## 📂 Repository Structure"
+          end_marker = "## 🚀 Getting Started"
+
+          if start_marker not in text or end_marker not in text:
+              raise RuntimeError("Missing section headings in README.md")
+
+          before = text.split(start_marker, 1)[0]
+          after = end_marker + text.split(end_marker, 1)[1]
+
+          files = []
+          for root, dirs, filenames in os.walk("."):
+              dirs[:] = [d for d in dirs if not d.startswith(".")]
+              for name in filenames:
+                  if name.endswith((".ipynb", ".py")):
+                      rel = os.path.relpath(os.path.join(root, name), ".").replace("\\", "/")
+                      files.append(f"*   **{rel}**")
+
+          files.sort()
+          body = "\n".join(files)
+
+          new_readme = (
+              f"{before}{start_marker}\n\n"
+              "The repository automatically documents its contents. Current interactive notebooks & apps:\n\n"
+              f"{body}\n\n"
+              f"{after}"
+          )
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(new_readme)
+          EOF
 
       - name: Commit Updated Index
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: automated workspace mapping [skip ci]"
-          git push
+          git diff --staged --quiet || (git commit -m "chore: automated workspace mapping [skip ci]" && git push)
